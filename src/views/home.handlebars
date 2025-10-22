@@ -1,0 +1,51 @@
+<h1>Lista de Productos</h1>
+
+<!-- Filtros y paginación (GET) -->
+<form method="GET" action="/" style="margin-bottom: 16px;">
+    <label for="limit">Items por página:</label>
+    <input type="number" id="limit" name="limit" min="1" value="{{limit}}" style="width: 80px;">
+
+    <label for="category" style="margin-left: 12px;">Categoría:</label>
+    <input type="text" id="category" name="category" value="{{category}}">
+
+    <label for="price" style="margin-left: 12px;">Precio exacto:</label>
+    <input type="number" id="price" name="price" value="{{price}}">
+
+    <label for="minPrice" style="margin-left: 12px;">Precio mín:</label>
+    <input type="number" id="minPrice" name="minPrice" value="{{minPrice}}">
+
+    <label for="maxPrice" style="margin-left: 12px;">Precio máx:</label>
+    <input type="number" id="maxPrice" name="maxPrice" value="{{maxPrice}}">
+
+    <button type="submit" style="margin-left: 12px;">Aplicar</button>
+</form>
+
+<div class="products-container">
+    {{#if products.length}}
+        {{#each products}}
+            <div class="product-card">
+                <h2>{{this.title}}</h2>
+                <p>{{this.description}}</p>
+                <p>Precio: ${{this.price}}</p>
+                <p>Categoría: {{this.category}}</p>
+                <p>Stock: {{this.stock}}</p>
+                <button class="add-to-cart" data-id="{{this._id}}">Agregar al carrito</button>
+            </div>
+        {{/each}}
+    {{else}}
+        <p>No hay productos disponibles</p>
+    {{/if}}
+</div>
+
+<div class="pagination" style="margin-top: 16px;">
+    <span>Página {{page}} de {{totalPages}}</span>
+    <div style="margin-top: 8px;">
+        {{#if hasPrevPage}}
+            <a href="{{prevUrl}}">Anterior</a>
+        {{/if}}
+
+        {{#if hasNextPage}}
+            <a href="{{nextUrl}}" style="margin-left: 12px;">Siguiente</a>
+        {{/if}}
+    </div>
+</div>
